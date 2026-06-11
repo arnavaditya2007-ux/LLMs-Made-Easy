@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding LLMs</title>
+    <meta name="description" content="A direct and clear guide to Large Language Models.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="aurora-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <button id="theme-toggle" aria-label="Toggle Theme">🌙</button>
+
+<!-- Floating Progress Tracker & Navigator -->
+<div class="nav-tracker" id="nav-tracker">
+    <a href="#hero" class="nav-dot active" data-sec="hero"><span class="dot-label">Top</span></a>
+    <a href="#breakdown" class="nav-dot" data-sec="breakdown"><span class="dot-label">01. Name</span></a>
+    <a href="#next-word" class="nav-dot" data-sec="next-word"><span class="dot-label">02. Predict</span></a>
+    <a href="#temp-playground" class="nav-dot" data-sec="temp-playground"><span class="dot-label">03. Temp</span></a>
+    <a href="#transformer" class="nav-dot" data-sec="transformer"><span class="dot-label">04. Transformer</span></a>
+    <a href="#attention-mapper" class="nav-dot" data-sec="attention-mapper"><span class="dot-label">05. Attention</span></a>
+    <a href="#tokenization" class="nav-dot" data-sec="tokenization"><span class="dot-label">06. Tokens</span></a>
+    <a href="#training-phases" class="nav-dot" data-sec="training-phases"><span class="dot-label">07. Training</span></a>
+    <a href="#types-models" class="nav-dot" data-sec="types-models"><span class="dot-label">08. Types</span></a>
+    <a href="#parameter-scale" class="nav-dot" data-sec="parameter-scale"><span class="dot-label">09. Scale</span></a>
+    <a href="#model-comparison" class="nav-dot" data-sec="model-comparison"><span class="dot-label">10. Models</span></a>
+    <a href="#flowchart" class="nav-dot" data-sec="flowchart"><span class="dot-label">11. Flow</span></a>
+    <a href="#advantages" class="nav-dot" data-sec="advantages"><span class="dot-label">12. Pros</span></a>
+    <a href="#disadvantages" class="nav-dot" data-sec="disadvantages"><span class="dot-label">13. Cons</span></a>
+    <a href="#hallucination-sandbox" class="nav-dot" data-sec="hallucination-sandbox"><span class="dot-label">14. Glitch</span></a>
+    <a href="#applications" class="nav-dot" data-sec="applications"><span class="dot-label">15. Apps</span></a>
+    <a href="#future-trends" class="nav-dot" data-sec="future-trends"><span class="dot-label">16. Future</span></a>
+    <a href="#glossary" class="nav-dot" data-sec="glossary"><span class="dot-label">17. Glossary</span></a>
+    <a href="#lab" class="nav-dot" data-sec="lab"><span class="dot-label">18. Lab</span></a>
+</div>
+
+<main class="container">
+        
+        <!-- HERO -->
+        <section id="hero" class="section">
+            <h1><span class="grad-text">What is</span><br>an LLM?</h1>
+            <p class="hero-sub">Before we dive deep, let's break down the name itself: <b>Large Language Model</b>.</p>
+            <div class="hero-cta">
+                <a href="#breakdown" style="color: var(--accent-3); text-decoration: none; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Break it down ↓</a>
+            </div>
+        </section>
+
+        <!-- THE BREAKDOWN -->
+        <section id="breakdown" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">01. Breaking the <span class="grad-text">Name</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>1. Large</h3>
+                    <p>It refers to the massive scale of the model. These systems are trained on trillions of words and contain billions of "parameters"—the digital connections that store information.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Language</h3>
+                    <p>It defines the model's purpose. Unlike AI that recognizes images or drives cars, these are specifically built to understand, process, and generate human language.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Model</h3>
+                    <p>It is the math behind the curtain. A model is a complex mathematical algorithm that has been trained to recognize patterns and make predictions based on its data.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE CORE -->
+        <section id="core" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">02. Next-Word <span class="grad-text">Prediction</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Statistical Guessing</h3>
+                    <p>An LLM calculates the probability of the next word based on the words that came before it. It doesn't "know" facts; it recognizes patterns in text.</p>
+                </div>
+                <div class="card">
+                    <h3>Scale is Key</h3>
+                    <p>By reading trillions of words, the model learns not just grammar, but logic, coding, and even creative styles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEMPERATURE PLAYGROUND -->
+        <section id="temp-playground" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">03. Temperature <span class="grad-text">Playground</span></h2>
+            <p style="max-width: 800px; margin-bottom: 48px; color: var(--text-secondary);">LLMs calculate mathematical probabilities to pick the next word. "Temperature" determines how creative, random, or strictly logical the choices are.</p>
+            <div class="playground-container glass">
+                <p class="sentence-preview">"The chef cooked a delicious <span id="target-word" class="grad-text">_____</span>"</p>
+                
+                <div class="slider-box">
+                    <label for="temp-slider">Temperature: <span id="temp-val">0.5</span></label>
+                    <input type="range" id="temp-slider" min="0" max="1" step="0.01" value="0.5" style="max-width: 300px;">
+                    <span class="temp-mode" id="temp-desc">Balanced & Creative</span>
+                </div>
+                
+                <div class="probability-list" id="prob-list">
+                    <!-- Dynamic -->
+                </div>
+                
+                <button id="roll-btn" class="roll-btn">Generate Word</button>
+            </div>
+        </section>
+
+        <!-- TRANSFORMERS -->
+        <section id="transformer" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">04. The <span class="grad-text">Transformer</span></h2>
+            <p style="max-width: 800px; margin-bottom: 48px; color: var(--text-secondary);">The core architecture that makes modern LLMs possible.</p>
+            <div class="grid">
+                <div class="card">
+                    <h4 style="color: var(--accent-3); margin-bottom: 10px;">Self-Attention</h4>
+                    <p>This allows the model to look at every word in a sentence at once and understand which words are most relevant to each other.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--accent-1); margin-bottom: 10px;">Parallel Vision</h4>
+                    <p>Instead of reading word-by-word, Transformers process entire blocks of text simultaneously, enabling massive speed and better context.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATTENTION MAPPER -->
+        <section id="attention-mapper" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">05. Attention <span class="grad-text">Mapper</span></h2>
+            <p style="max-width: 800px; margin-bottom: 48px; color: var(--text-secondary);">Hover over key words to see how the model computes context by connecting words to each other.</p>
+            
+            <div class="attention-box glass">
+                <div class="sentence-box" style="margin-bottom: 20px;">
+                    <span class="att-word interactive" data-word="the1" data-attends='{"animal": 95}'>The</span>
+                    <span class="att-word interactive" data-word="animal" data-attends='{"it": 85, "tired": 90}'>animal</span>
+                    <span class="att-word interactive" data-word="didnt" data-attends='{"cross": 80, "animal": 30}'>didn't</span>
+                    <span class="att-word interactive" data-word="cross" data-attends='{"animal": 60, "street": 75}'>cross</span>
+                    <span class="att-word interactive" data-word="the2" data-attends='{"street": 95}'>the</span>
+                    <span class="att-word interactive" data-word="street" data-attends='{"cross": 70}'>street</span>
+                    <span class="att-word interactive" data-word="because" data-attends='{"tired": 80, "cross": 65}'>because</span>
+                    <span class="att-word interactive" data-word="it" data-attends='{"animal": 88}'>it</span>
+                    <span class="att-word interactive" data-word="was" data-attends='{"it": 75, "tired": 80}'>was</span>
+                    <span class="att-word interactive" data-word="too" data-attends='{"tired": 95}'>too</span>
+                    <span class="att-word interactive" data-word="tired" data-attends='{"animal": 92, "it": 80}'>tired</span>.
+                </div>
+
+                <!-- Explanation Box -->
+                <div class="attention-explanation glass" id="attention-explanation">
+                    <span class="exp-title">💡 What is Self-Attention?</span>
+                    <p class="exp-text">In a sentence, words depend on each other. Hover or tap the boxed words above to see exactly how the LLM connects them mathematically to understand who did what!</p>
+                </div>
+
+                <div class="attention-legend" style="margin-top: 20px;">
+                    <span class="legend-dot"></span> Hover over highlighted words to see self-attention bonds and connection weights.
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section id="tokenization" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">06. <span class="grad-text">Tokenization</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Data Segments</h3>
+                    <p>Text is broken into "Tokens" (words or parts of words) which are then converted into numbers for the model to process.</p>
+                </div>
+                <div class="card">
+                    <h3>Embeddings</h3>
+                    <p>Tokens are mapped into a mathematical space where words with similar meanings are positioned close to each other.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRAINING -->
+        <section id="training" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">07. <span class="grad-text">Training</span> Phases</h2>
+            <div class="grid">
+                <div class="card">
+                    <h4 style="margin-bottom: 8px;">Pre-training</h4>
+                    <p>The model reads the internet to learn the structure of language and general knowledge.</p>
+                </div>
+                <div class="card">
+                    <h4 style="margin-bottom: 8px;">Fine-Tuning</h4>
+                    <p>Specific instructions are used to teach the model how to act as a helpful assistant.</p>
+                </div>
+                <div class="card">
+                    <h4 style="margin-bottom: 8px;">Alignment (RLHF)</h4>
+                    <p>Human feedback ensures the model's outputs are safe, honest, and useful.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TYPES OF MODELS -->
+        <section id="types" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">08. Types of <span class="grad-text">Models</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h4 style="color: var(--accent-1); margin-bottom: 8px;">Base Models</h4>
+                    <p>Trained purely on next-word prediction (e.g., GPT-3). They complete text patterns but aren't optimized to follow specific instructions or hold conversations.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--accent-2); margin-bottom: 8px;">Instruction-Tuned</h4>
+                    <p>Fine-tuned specifically to follow user commands and provide helpful answers. These are the models powering assistants like ChatGPT and Claude.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--accent-3); margin-bottom: 8px;">Open-Weight</h4>
+                    <p>Models like Meta's Llama, where the core weights are made publicly available, allowing developers to run, fine-tune, and deploy them locally.</p>
+                </div>
+                <div class="card">
+                    <h4 style="margin-bottom: 8px;"><span class="grad-text">Multimodal</span></h4>
+                    <p>Advanced architectures (like Gemini) built to natively understand and process multiple forms of data simultaneously, including text, images, video, and audio.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="parameter-scale" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">09. Parameter <span class="grad-text">Scale</span></h2>
+            <p style="max-width: 800px; margin-bottom: 32px; color: var(--text-secondary);">Select a size below to compare how parameters shift speed, hardware cost, and general intelligence.</p>
+            
+            <div class="parameter-explainer glass" style="max-width: 800px; padding: 20px 24px; border-radius: 16px; border: 1px solid var(--card-border); margin: 0 auto 40px; text-align: center; background: rgba(255,255,255,0.01);">
+                <p style="color: var(--text-secondary); line-height: 1.6; font-size: 1rem; margin: 0; font-family: 'Outfit', sans-serif;">
+                    <b>Parameters</b> are the digital brain connections (like synapses) that store the AI's knowledge, where more connections make the AI smarter but heavier to run.
+                </p>
+            </div>
+
+            <div class="scale-container">
+                <div class="scale-selector">
+                    <button class="scale-btn" data-index="0">7B (Local)</button>
+                    <button class="scale-btn active" data-index="1">70B (Enterprise)</button>
+                    <button class="scale-btn" data-index="2">405B+ (Frontier)</button>
+                </div>
+                
+                <div class="scale-cards">
+                    <div class="scale-card glass" id="card-7b">
+                        <div class="scale-badge">7 Billion</div>
+                        <h3>Fast & Light</h3>
+                        <p class="scale-desc">Perfect for single-task apps, running locally on laptops or mobile phones.</p>
+                        <ul class="scale-specs">
+                            <li>⚡ Speed: Instantaneous</li>
+                            <li>💻 RAM: ~8GB VRAM</li>
+                            <li>🧠 Intelligence: Basic Reasoning</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="scale-card glass active" id="card-70b">
+                        <div class="scale-badge">70 Billion</div>
+                        <h3>Logic & Code</h3>
+                        <p class="scale-desc">The sweet spot for corporate pipelines, reasoning, and multi-turn chat agents.</p>
+                        <ul class="scale-specs">
+                            <li>⚡ Speed: Fast</li>
+                            <li>💻 RAM: ~40GB VRAM</li>
+                            <li>🧠 Intelligence: Advanced Logic</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="scale-card glass" id="card-405b">
+                        <div class="scale-badge">405 Billion+</div>
+                        <h3>Frontier Generalist</h3>
+                        <p class="scale-desc">A massive behemoth for scientific breakthroughs, expert coding, and multi-agent systems.</p>
+                        <ul class="scale-specs">
+                            <li>⚡ Speed: Moderate</li>
+                            <li>💻 RAM: Multiple GPUs</li>
+                            <li>🧠 Intelligence: Supreme Reasoning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODEL COMPARISON -->
+        <section id="model-comparison" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">10. Model <span class="grad-text">Comparison</span></h2>
+            <p style="max-width: 800px; margin-bottom: 48px; color: var(--text-secondary);">See how top industry models compare in context size, speed, and logical reasoning.</p>
+            
+            <div class="comparison-container glass">
+                <div class="comp-tabs">
+                    <button class="comp-tab active" data-model="gpt4o">GPT-4o</button>
+                    <button class="comp-tab" data-model="claude35">Claude 3.5 Sonnet</button>
+                    <button class="comp-tab" data-model="gemini15">Gemini 1.5 Pro</button>
+                    <button class="comp-tab" data-model="llama31">Llama 3.1 405B</button>
+                </div>
+                
+                <div class="comp-dashboard">
+                    <div class="comp-metric-card">
+                        <span class="metric-label">💪 Primary Strength</span>
+                        <span class="metric-value" id="comp-strength">Speed & Multimodal Tasks</span>
+                    </div>
+                    <div class="comp-metric-row">
+                        <div class="comp-metric">
+                            <span class="metric-label">🧠 Logic Score</span>
+                            <div class="metric-progress-bar"><div class="progress" style="width: 92%;" id="comp-logic-bar"></div></div>
+                            <span class="metric-sub" id="comp-logic-val">92/100</span>
+                        </div>
+                        <div class="comp-metric">
+                            <span class="metric-label">📖 Context Window</span>
+                            <span class="metric-value" id="comp-context">128,000 words</span>
+                        </div>
+                    </div>
+                    <div class="comp-metric-row">
+                        <div class="comp-metric">
+                            <span class="metric-label">⚡ Processing Speed</span>
+                            <span class="metric-value" id="comp-speed">Extremely Fast</span>
+                        </div>
+                        <div class="comp-metric">
+                            <span class="metric-label">💰 Access / Hosting</span>
+                            <span class="metric-value" id="comp-cost">Cloud API (Closed)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLOWCHART -->
+        <section id="flowchart" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">11. The <span class="grad-text">Workflow</span></h2>
+            <div class="flow-container">
+                <div class="flow-step glass">
+                    <div class="step-num">1</div>
+                    <h4>User Prompt</h4>
+                    <p>Raw text is submitted.</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step glass">
+                    <div class="step-num">2</div>
+                    <h4>Tokenization</h4>
+                    <p>Text broken into chunks.</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step glass">
+                    <div class="step-num">3</div>
+                    <h4>Embeddings</h4>
+                    <p>Tokens mapped to vectors.</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step glass">
+                    <div class="step-num">4</div>
+                    <h4>Self-Attention</h4>
+                    <p>Context and relationships analyzed.</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step glass">
+                    <div class="step-num">5</div>
+                    <h4>Prediction</h4>
+                    <p>Probabilities calculated.</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step glass">
+                    <div class="step-num">6</div>
+                    <h4>Output</h4>
+                    <p>Next token generated.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADVANTAGES -->
+        <section id="advantages" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">12. <span class="grad-text">Advantages</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>High Efficiency</h3>
+                    <p>LLMs can process and summarize massive amounts of information in seconds, drastically reducing the time needed for data analysis and content generation.</p>
+                </div>
+                <div class="card">
+                    <h3>Versatility</h3>
+                    <p>A single model can perform hundreds of different tasks—from writing poetry and translating languages to debugging complex software code.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DISADVANTAGES -->
+        <section id="disadvantages" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">13. <span class="grad-text">Disadvantages</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Hallucinations</h3>
+                    <p>Models can generate false or misleading information with high confidence, as they prioritize statistical probability over factual truth.</p>
+                </div>
+                <div class="card">
+                    <h3>Bias & Costs</h3>
+                    <p>Models often inherit social biases from their training data. Additionally, training and running these models requires massive computing power and energy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALLUCINATION SANDBOX -->
+        <section id="hallucination-sandbox" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">14. Hallucination <span class="grad-text">Sandbox</span></h2>
+            <p style="max-width: 800px; margin-bottom: 48px; color: var(--text-secondary);">Drag the slider to increase "Hallucination Risk" and see how the model mutates facts into confident lies.</p>
+            
+            <div class="hallucination-container glass">
+                <div class="hall-slider-box">
+                    <label for="hall-slider">Hallucination Risk: <span id="hall-val">0%</span></label>
+                    <input type="range" id="hall-slider" min="0" max="100" step="1" value="0" style="max-width: 300px;">
+                </div>
+                
+                <div class="hall-output glass">
+                    <p id="hall-text">The capital of France is Paris, which is famous for the architectural masterpiece known as the Eiffel Tower.</p>
+                </div>
+                
+                <div class="hall-explanation">
+                    <span class="exp-title">💡 Why does this happen?</span>
+                    <p class="exp-text" id="hall-desc">At 0% risk, the model sticks strictly to high-probability tokens. It outputs pure, verified facts.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- APPLICATIONS -->
+        <section id="applications" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">15. <span class="grad-text">Applications</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Content & Code</h3>
+                    <p>LLMs are used to automate writing, marketing, and software development, acting as an advanced co-pilot for creators and engineers.</p>
+                </div>
+                <div class="card">
+                    <h3>Customer Support</h3>
+                    <p>AI agents powered by LLMs provide 24/7 support, handling complex queries and improving response times for businesses globally.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUTURE -->
+        <section id="future-trends" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">16. The <span class="grad-text">Future</span></h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Agentic AI</h3>
+                    <p>Moving beyond simple chatbots, the future lies in "Agents" that can use tools, browse the web, and execute complex multi-step tasks autonomously.</p>
+                </div>
+                <div class="card">
+                    <h3>Multimodality</h3>
+                    <p>Future models will seamlessly integrate text, vision, and audio, allowing for a more natural and holistic understanding of the world.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GLOSSARY HUB -->
+        <section id="glossary" class="section">
+            <h2 style="font-size: 3rem; margin-bottom: 40px;">17. Terminology <span class="grad-text">Glossary</span></h2>
+            <p style="max-width: 800px; margin-bottom: 48px; color: var(--text-secondary);">Simple definitions for common AI terms.</p>
+            
+            <div class="glossary-accordion">
+                <div class="accordion-item glass">
+                    <div class="accordion-header">
+                        <span>Retrieval-Augmented Generation (RAG)</span>
+                        <span class="chevron">↓</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Giving the AI extra documents (like PDFs or web search results) so it can look up real facts to answer your questions instead of guessing.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item glass">
+                    <div class="accordion-header">
+                        <span>Context Window</span>
+                        <span class="chevron">↓</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>The maximum number of words the AI can read and remember in a single conversation.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item glass">
+                    <div class="accordion-header">
+                        <span>Reinforcement Learning (RLHF)</span>
+                        <span class="chevron">↓</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Improving the AI's responses by having humans grade its answers, helping it stay safe, polite, and helpful.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item glass">
+                    <div class="accordion-header">
+                        <span>Quantization</span>
+                        <span class="chevron">↓</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Shrinking the file size of an AI model so it takes up less computer memory and runs much faster on smaller devices like laptops or phones.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAB -->
+        <section id="lab" class="section">
+            <div class="lab-container glass">
+                <h2 style="margin-bottom: 20px;">18. <span class="grad-text">Token</span> Viewer</h2>
+                <p style="margin-bottom: 32px; color: var(--text-secondary);">Type below to see how text is segmented for the model.</p>
+                <input type="text" id="token-input" placeholder="Enter text here...">
+                <div id="token-output" class="token-display">
+                    <span style="color: rgba(255,255,255,0.2);">Tokens will appear here...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION -->
+        <section id="conclusion" class="section" style="text-align: center;">
+            <h2 style="font-size: clamp(2rem, 8vw, 5rem); margin-bottom: 24px;">LLM <span class="grad-text">Basics.</span></h2>
+            <p style="max-width: 700px; margin: 0 auto 60px; color: var(--text-secondary);">Large Language Models are mathematical systems that recognize human patterns at a massive scale.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
